@@ -1,0 +1,9 @@
+torch>=2.2
+transformers==5.27.1
+trl==1.21.0
+peft==0.22.0
+datasets==5.2.0
+sentencepiece
+numpy
+gradio>=4.0
+pytest

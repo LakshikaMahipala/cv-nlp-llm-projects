@@ -1,0 +1,37 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          - 01-cnn-architectures-cifar10
+          - 02-vit-sports-image-classification
+          - 03-masked-autoencoder-pretraining
+          - 04-english-sinhala-translation
+          - 05-sentence-bert-semantic-similarity
+          - 06-toxic-comment-distillation-lora
+          - 07-llm-preference-alignment-dpo
+          - 08-rag-document-question-answering
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install CPU PyTorch and shared test dependencies
+        run: |
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install "transformers==5.27.1" "peft==0.22.0" "trl==1.21.0" "datasets==5.2.0" \
+                      sentencepiece sacrebleu scikit-learn scipy numpy pandas tabulate pillow pytest
+      - name: Run tests (offline, no model downloads)
+        working-directory: ${{ matrix.project }}
+        env:
+          HF_HUB_OFFLINE: "1"
+        run: python -m pytest -q tests

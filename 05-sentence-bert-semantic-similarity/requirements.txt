@@ -1,0 +1,8 @@
+torch>=2.2
+transformers==5.27.1
+datasets==5.2.0
+scikit-learn
+scipy
+numpy
+gradio>=4.0
+pytest

@@ -1,0 +1,8 @@
+# torch / torchvision: use the CUDA build already installed on Kaggle/Colab
+torch>=2.2
+torchvision>=0.17
+numpy
+pandas
+matplotlib
+pillow
+pytest
