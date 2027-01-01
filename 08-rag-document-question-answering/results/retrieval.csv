@@ -1,0 +1,5 @@
+retriever,recall@1,recall@4,recall@10
+bm25,51.3,63.7,68.3
+dense,49.0,63.3,69.0
+hybrid,55.3,66.3,72.0
+hybrid+rerank,63.0,72.3,73.0
