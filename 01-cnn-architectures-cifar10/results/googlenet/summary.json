@@ -1,0 +1,11 @@
+{
+  "model": "googlenet",
+  "params_m": 5.871914,
+  "epochs": 30,
+  "lr": 0.1,
+  "best_val_acc": 0.9482,
+  "test_acc": 0.9393,
+  "test_loss": 0.261735767865181,
+  "train_minutes": 44.72340418100357,
+  "latency_ms_bs1": 6.322119499600376
+}

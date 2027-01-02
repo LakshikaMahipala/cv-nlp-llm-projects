@@ -10,7 +10,7 @@ Every project is a small, tested Python package with command-line scripts, a Kag
 
 | # | Project | What it demonstrates | Data | App |
 |---|---|---|---|---|
-| 01 | [AlexNet vs GoogLeNet on CIFAR-10](01-cnn-architectures-cifar10) | CNN architectures from the papers, LRN vs BatchNorm and auxiliary-loss ablations, fair evaluation protocol | CIFAR-10 | CLI |
+| 01 | [AlexNet vs GoogLeNet on CIFAR-10](01-cnn-architectures-cifar10) | CNN architectures from the papers, LRN vs BatchNorm and auxiliary-loss ablations, fair evaluation protocol. **Result:** GoogLeNet 94.0 % test; BatchNorm beats LRN by 6 points | CIFAR-10 | CLI |
 | 02 | [ViT sports image classification](02-vit-sports-image-classification) | Transfer learning with ViT-B/16 vs ResNet-50, linear probe vs full fine-tune, error analysis | 100 Sports | ✅ |
 | 03 | [Masked autoencoder pre-training](03-masked-autoencoder-pretraining) | MAE from scratch, self-supervised vs supervised, label efficiency, mask-ratio sweep | CIFAR-10, MNIST | – |
 | 04 | [English ↔ Sinhala translation](04-english-sinhala-translation) | Transformer NMT from scratch (beam search, SentencePiece) vs NLLB-200 + LoRA; Sinhala-safe text processing | OPUS-100, FLORES+ | ✅ |
