@@ -23,10 +23,22 @@ PROJECTS = {
     },
     "02-vit-sports-image-classification": {
         "title": "ViT-B/16 vs ResNet-50 on 100 Sports",
-        "needs": "GPU T4 x1, Internet ON, and add the Kaggle dataset **gpiosenka/sports-classification** "
-                 "(Add Input -> search \"100 Sports Image Classification\"). Runtime about 60 min.",
+        "needs": "GPU T4 x1, Internet ON. The dataset **gpiosenka/sports-classification** is used from Add Input "
+                 "if attached, otherwise downloaded automatically with kagglehub. Runtime about 60 min.",
         "steps": [
-            ("Locate the dataset", "import glob\nDATA = os.path.dirname(glob.glob('/kaggle/input/**/train', recursive=True)[0])\nprint(DATA)"),
+            ("Locate the dataset (attached input, or download with kagglehub)",
+             "def find_split_root(top):\n"
+             "    for root, dirs, _ in os.walk(top, followlinks=True):\n"
+             "        if {'train', 'valid', 'test'} <= set(dirs):\n"
+             "            return root\n"
+             "    return None\n\n"
+             "DATA = find_split_root('/kaggle/input')\n"
+             "if DATA is None:\n"
+             "    print('dataset not found under /kaggle/input - downloading gpiosenka/sports-classification with kagglehub')\n"
+             "    import kagglehub\n"
+             "    DATA = find_split_root(kagglehub.dataset_download('gpiosenka/sports-classification'))\n"
+             "assert DATA, 'could not find train/ valid/ test/ folders'\n"
+             "print(DATA, {s: len(os.listdir(os.path.join(DATA, s))) for s in ('train', 'valid', 'test')})"),
             ("ViT-B/16 full fine-tune", "!python train.py --data {DATA} --model vit_b16 --epochs 6"),
             ("ViT-B/16 linear probe", "!python train.py --data {DATA} --model vit_b16_linear --epochs 6"),
             ("ResNet-50 full fine-tune", "!python train.py --data {DATA} --model resnet50 --epochs 6 --lr 1e-4"),

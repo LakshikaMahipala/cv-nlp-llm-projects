@@ -47,7 +47,7 @@ tests/                dataset filtering, linear-probe freezing, metric correctne
 
 ## How to run
 
-**On Kaggle:** import the notebook, add the dataset *gpiosenka/sports-classification* as input, choose GPU T4 with Internet ON, then Run All.
+**On Kaggle:** import the notebook, choose GPU T4 with Internet ON, then Run All. The dataset *gpiosenka/sports-classification* is used from Add Input if it is attached; otherwise the notebook downloads it with `kagglehub`.
 
 **Locally:**
 ```bash

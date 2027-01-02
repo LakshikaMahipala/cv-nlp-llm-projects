@@ -36,7 +36,7 @@ Every project is a small, tested Python package with command-line scripts, a Kag
 ## Reproducing results
 
 1. Open a project's `notebooks/run_on_kaggle.ipynb` on Kaggle (**File → Import Notebook**).
-2. Choose **GPU T4 x1** and turn **Internet ON**; project 02 also needs a Kaggle dataset, as its README explains.
+2. Choose **GPU T4 x1** and turn **Internet ON**.
 3. Run all cells. The notebook clones this repository, installs pinned dependencies, runs the unit tests and the experiments, and packages `results/` as a zip.
 
 The notebooks are generated from one template: `python tools/make_notebooks.py`.
