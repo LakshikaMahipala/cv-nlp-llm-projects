@@ -17,7 +17,12 @@ import json
 import os
 import time
 
-import torch
+# TRL's DPOTrainer refuses nn.DataParallel, which Trainer switches on when a process
+# sees several GPUs (e.g. Kaggle "GPU T4 x2"). LoRA on a 0.5B model fits one T4, so
+# use a single GPU unless the caller chose devices explicitly.
+os.environ.setdefault("CUDA_VISIBLE_DEVICES", "0")
+
+import torch  # noqa: E402  (must come after CUDA_VISIBLE_DEVICES is set)
 
 
 def main():
