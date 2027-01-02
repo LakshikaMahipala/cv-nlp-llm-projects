@@ -37,13 +37,24 @@ tests/                dataset filtering, linear-probe freezing, metric correctne
 
 ## Results
 
-> ⏳ **Pending a run on the Kaggle T4 (about 60 min).** `compare.py` prints this table.
+Kaggle Tesla T4, 2 January 2027, 6 epochs per model. Each model is chosen on `valid/` and evaluated once on `test/` (500 images, 5 per class). The summaries and per-epoch histories are in `results/<model>/`, and the executed notebook is [`results/run_on_kaggle_executed.ipynb`](results/run_on_kaggle_executed.ipynb).
 
-| Model | Trainable params | Val top-1 | Test top-1 | Test top-5 | Test macro-F1 |
-|---|---|---|---|---|---|
-| ViT-B/16, full fine-tune | 85.9M | – | – | – | – |
-| ViT-B/16, linear probe | 0.08M | – | – | – | – |
-| ResNet-50, full fine-tune | 23.7M | – | – | – | – |
+| Model | Trainable params | Val top-1 | **Test top-1** | Test top-5 | Test macro-F1 | Train time |
+|---|---|---|---|---|---|---|
+| ViT-B/16, full fine-tune | 85.9M | 98.6 % | **98.4 %** | 100 % | 98.4 % | 15.9 min |
+| ViT-B/16, linear probe | 0.08M | 97.4 % | **96.8 %** | 99.8 % | 96.7 % | 5.2 min |
+| ResNet-50, full fine-tune | 23.7M | 98.4 % | **98.8 %** | 100 % | 98.7 % | 6.1 min |
+
+![Validation accuracy](results/val_accuracy.png)
+
+*(The ViT full fine-tune curve starts at epoch 2, because the epoch-1 line is missing from the saved notebook output.)*
+
+### What the numbers show
+
+- **Pre-trained features do almost all of the work.** Training only the 77k-parameter head on a frozen ViT (the linear probe) already reaches 96.8 % test accuracy, just 1.6 points below full fine-tuning. This is why transfer learning works so well for small labelled datasets.
+- **ViT-B/16 and ResNet-50 are effectively tied.** The test set has only 500 images, so 98.4 % vs 98.8 % is a difference of **2 images**, well within noise. ResNet-50 reaches the same accuracy with 3.6× fewer parameters and 2.6× less training time. For deployment it is the practical choice. ViT's advantage shows on larger datasets and longer training, not on a 13k-image, 6-epoch fine-tune.
+- **Almost every remaining error is a visually similar pair of sports.** The mistakes are snowboarding vs giant slalom, sidecar racing and BMX vs motorcycle racing, trapeze vs rings and uneven bars, and pole vault vs high jump. These classes share the same scene: snow and slopes, tracks and bikes, gymnastics apparatus. The classes that fail most often are *snow boarding*, *trapeze* and *ultimate*.
+- **Compared with the coursework version** (96.4 % validation accuracy after several resumed training sessions), a single 16-minute run now reaches 98.6 % validation and 98.4 % **test** accuracy, with error analysis added.
 
 ## How to run
 

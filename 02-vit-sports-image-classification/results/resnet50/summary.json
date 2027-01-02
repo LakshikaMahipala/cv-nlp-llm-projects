@@ -1,0 +1,79 @@
+{
+  "model": "resnet50",
+  "trainable_params_m": 23.712932,
+  "epochs": 6,
+  "best_val_top1": 0.984,
+  "test_top1": 0.988,
+  "test_top5": 1.0,
+  "test_macro_f1": 0.9874747474742483,
+  "train_minutes": 6.052247575918833,
+  "worst_classes": [
+    [
+      "snow boarding",
+      0.6
+    ],
+    [
+      "ultimate",
+      0.6
+    ],
+    [
+      "fencing",
+      0.8
+    ],
+    [
+      "pole vault",
+      0.8
+    ],
+    [
+      "air hockey",
+      1.0
+    ],
+    [
+      "ampute football",
+      1.0
+    ],
+    [
+      "archery",
+      1.0
+    ],
+    [
+      "arm wrestling",
+      1.0
+    ],
+    [
+      "axe throwing",
+      1.0
+    ],
+    [
+      "balance beam",
+      1.0
+    ]
+  ],
+  "top_confusions": [
+    [
+      "snow boarding",
+      "giant slalom",
+      2
+    ],
+    [
+      "ultimate",
+      "cheerleading",
+      1
+    ],
+    [
+      "fencing",
+      "judo",
+      1
+    ],
+    [
+      "pole vault",
+      "high jump",
+      1
+    ],
+    [
+      "ultimate",
+      "football",
+      1
+    ]
+  ]
+}
