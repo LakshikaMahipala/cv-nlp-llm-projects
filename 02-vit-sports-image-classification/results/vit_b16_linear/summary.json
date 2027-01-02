@@ -1,0 +1,104 @@
+{
+  "model": "vit_b16_linear",
+  "trainable_params_m": 0.0769,
+  "epochs": 6,
+  "best_val_top1": 0.974,
+  "test_top1": 0.968,
+  "test_top5": 0.9980000257492065,
+  "test_macro_f1": 0.9671414141409161,
+  "train_minutes": 5.198430490493775,
+  "worst_classes": [
+    [
+      "trapeze",
+      0.6
+    ],
+    [
+      "ultimate",
+      0.6
+    ],
+    [
+      "air hockey",
+      0.8
+    ],
+    [
+      "baton twirling",
+      0.8
+    ],
+    [
+      "cheerleading",
+      0.8
+    ],
+    [
+      "cricket",
+      0.8
+    ],
+    [
+      "field hockey",
+      0.8
+    ],
+    [
+      "golf",
+      0.8
+    ],
+    [
+      "hammer throw",
+      0.8
+    ],
+    [
+      "horseshoe pitching",
+      0.8
+    ]
+  ],
+  "top_confusions": [
+    [
+      "trapeze",
+      "rings",
+      1
+    ],
+    [
+      "horseshoe pitching",
+      "frisbee",
+      1
+    ],
+    [
+      "trapeze",
+      "uneven bars",
+      1
+    ],
+    [
+      "steer wrestling",
+      "bull riding",
+      1
+    ],
+    [
+      "ultimate",
+      "tug of war",
+      1
+    ],
+    [
+      "cheerleading",
+      "basketball",
+      1
+    ],
+    [
+      "sumo wrestling",
+      "olympic wrestling",
+      1
+    ],
+    [
+      "snow boarding",
+      "giant slalom",
+      1
+    ],
+    [
+      "sidecar racing",
+      "motorcycle racing",
+      1
+    ],
+    [
+      "baton twirling",
+      "tennis",
+      1
+    ]
+  ]
+}

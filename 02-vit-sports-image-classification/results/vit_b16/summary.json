@@ -1,0 +1,89 @@
+{
+  "model": "vit_b16",
+  "trainable_params_m": 85.875556,
+  "epochs": 6,
+  "best_val_top1": 0.986,
+  "test_top1": 0.984,
+  "test_top5": 1.0,
+  "test_macro_f1": 0.9835858585853599,
+  "train_minutes": 15.885984444618225,
+  "worst_classes": [
+    [
+      "snow boarding",
+      0.6
+    ],
+    [
+      "trapeze",
+      0.6
+    ],
+    [
+      "bmx",
+      0.8
+    ],
+    [
+      "hydroplane racing",
+      0.8
+    ],
+    [
+      "sidecar racing",
+      0.8
+    ],
+    [
+      "ultimate",
+      0.8
+    ],
+    [
+      "air hockey",
+      1.0
+    ],
+    [
+      "ampute football",
+      1.0
+    ],
+    [
+      "archery",
+      1.0
+    ],
+    [
+      "arm wrestling",
+      1.0
+    ]
+  ],
+  "top_confusions": [
+    [
+      "snow boarding",
+      "giant slalom",
+      2
+    ],
+    [
+      "sidecar racing",
+      "motorcycle racing",
+      1
+    ],
+    [
+      "ultimate",
+      "tug of war",
+      1
+    ],
+    [
+      "bmx",
+      "motorcycle racing",
+      1
+    ],
+    [
+      "hydroplane racing",
+      "luge",
+      1
+    ],
+    [
+      "trapeze",
+      "rings",
+      1
+    ],
+    [
+      "trapeze",
+      "uneven bars",
+      1
+    ]
+  ]
+}
