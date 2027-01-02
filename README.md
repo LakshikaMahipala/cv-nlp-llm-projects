@@ -17,7 +17,7 @@ Every project is a small, tested Python package with command-line scripts, a Kag
 | 05 | [Sentence-BERT semantic similarity](05-sentence-bert-semantic-similarity) | BERT from scratch + MLM pre-training, Siamese SBERT on NLI, STS-B evaluation, semantic search | WikiText-103, SNLI, MNLI, STS-B | ✅ |
 | 06 | [Toxic comments: distillation vs LoRA](06-toxic-comment-distillation-lora) | Knowledge distillation into 6-layer students, LoRA, imbalance-aware metrics | wiki_toxic | ✅ |
 | 07 | [LLM alignment with DPO](07-llm-preference-alignment-dpo) | DPO + LoRA on Qwen2.5-0.5B-Instruct, judged by an independent reward model | Anthropic HH-RLHF | ✅ |
-| 08 | [RAG document question answering](08-rag-document-question-answering) | BM25 / dense / hybrid retrieval, cross-encoder rerank, grounded answers with citations | rag-mini-wikipedia | ✅ |
+| 08 | [RAG document question answering](08-rag-document-question-answering) | BM25 / dense / hybrid retrieval, cross-encoder rerank, grounded answers with citations. **Result:** retrieval + rerank lifts a 1.5B model from 12 % to 43 % correct answers | rag-mini-wikipedia | ✅ |
 
 ## Repository layout
 

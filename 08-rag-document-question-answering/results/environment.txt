@@ -1,0 +1,5 @@
+Kaggle run, 2027-01-01
+python 3.13.16 | torch 2.11.0+cu130 | CUDA 13.0 | GPU Tesla T4
+transformers 5.27.1 | sentence-transformers 5.7.0 | datasets 5.2.0
+embedder BAAI/bge-small-en-v1.5 | reranker cross-encoder/ms-marco-MiniLM-L-6-v2 | LLM Qwen/Qwen2.5-1.5B-Instruct
+corpus: 3,048 passages (rag-mini-wikipedia, passages with more than 3 words) | 300 sampled questions (yes/no answers removed), seed 0
