@@ -1,0 +1,11 @@
+{
+  "model": "googlenet_noaux",
+  "params_m": 5.871914,
+  "epochs": 30,
+  "lr": 0.1,
+  "best_val_acc": 0.947,
+  "test_acc": 0.9402,
+  "test_loss": 0.2618132481098175,
+  "train_minutes": 42.29783512751261,
+  "latency_ms_bs1": 6.849211499684316
+}

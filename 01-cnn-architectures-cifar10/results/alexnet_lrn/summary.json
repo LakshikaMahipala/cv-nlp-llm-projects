@@ -1,0 +1,11 @@
+{
+  "model": "alexnet_lrn",
+  "params_m": 7.506762,
+  "epochs": 30,
+  "lr": 0.02,
+  "best_val_acc": 0.8376,
+  "test_acc": 0.842,
+  "test_loss": 0.5209025893211364,
+  "train_minutes": 6.430896790822347,
+  "latency_ms_bs1": 1.176061500018477
+}

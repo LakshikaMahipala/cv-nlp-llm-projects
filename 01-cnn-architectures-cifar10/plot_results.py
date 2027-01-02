@@ -43,4 +43,18 @@ for name in ("googlenet", "alexnet_lrn"):
     ax.set(xlabel="predicted", ylabel="true", title=f"{name} – test confusion matrix")
     fig.colorbar(im); fig.tight_layout()
     fig.savefig(os.path.join(a.results, f"confusion_{name}.png"), dpi=130)
+
+
+cmp_file = os.path.join(a.results, "comparison.csv")
+if os.path.exists(cmp_file):
+    c = pd.read_csv(cmp_file)
+    fig, axes = plt.subplots(1, 3, figsize=(12, 3.6))
+    for ax, col, scale, title in zip(axes, ["test_acc", "train_minutes", "latency_ms_bs1"], [100, 1, 1],
+                                     ["Test accuracy (%)", "Training time (min, 30 epochs)", "Latency, batch 1 (ms)"]):
+        bars = ax.bar(c.model, c[col] * scale, color=["#85B7EB", "#378ADD", "#5DCAA5", "#1D9E75"])
+        ax.bar_label(bars, fmt="%.1f", fontsize=9)
+        ax.set_title(title); ax.tick_params(axis="x", rotation=20)
+        ax.spines[["top", "right"]].set_visible(False)
+    axes[0].set_ylim(70, 100)
+    fig.tight_layout(); fig.savefig(os.path.join(a.results, "comparison.png"), dpi=130)
 print("plots written to", a.results)
